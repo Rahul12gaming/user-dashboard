@@ -1,59 +1,130 @@
-# UserDashboardAngular
+# User Dashboard Angular
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.24.
+Angular dashboard project created in a separate directory with Yarn package management.
 
-## Development server
+## Overview
 
-To start a local development server, run:
+This application implements a user management dashboard with:
 
-```bash
-ng serve
-```
+- A dynamic user table with `Name`, `Email`, and `Role` columns
+- A lazy-loaded modal form for adding users
+- A lazy-loaded Chart.js pie chart for role distribution
+- RxJS `BehaviorSubject` state management through `UserService`
+- Real-time updates for both the table and chart after user creation
+- Bonus filtering, pagination, loading indicators, and transitions
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Theme direction:
 
-## Code scaffolding
+- Primary colors: `#383838` and `#1c4980`
+- Button height: `48px`
+- Input height: `48px`
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## Project Location
 
 ```bash
-ng build
+/Users/rahul/Documents/personal-project/user-dashboard-angular
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Tech Stack
 
-## Running unit tests
+- Angular 20 standalone application architecture
+- RxJS
+- Chart.js
+- Yarn
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## Implemented Requirements
+
+### Dashboard
+
+- `UserDashboardComponent` renders the dashboard shell, user table, chart area, filter, pagination, and modal trigger.
+- The table updates automatically from the shared `users$` stream.
+- The role chart updates from the same source of truth.
+
+### Lazy Loading
+
+- `Chart.js` is loaded dynamically with `import('chart.js/auto')` inside the dashboard component.
+- `UserFormComponent` is loaded only when the user clicks `Add User`.
+- The production build output confirms separate lazy chunks for both the chart bundle and the form bundle.
+
+### User Form
+
+- `UserFormComponent` includes:
+  - Name input
+  - Email input
+  - Role dropdown
+- Validation is enforced for all required fields.
+- Submit emits the new user to the parent and closes the modal.
+
+### RxJS State Management
+
+- `UserService` owns a `BehaviorSubject<User[]>`.
+- `users$` is consumed by the dashboard for:
+  - Table rendering
+  - Role counting
+  - Chart refresh
+  - Filtered and paginated views
+
+### Dynamic Updates
+
+- Adding a user appends it to shared state.
+- The user table reflects the new record immediately.
+- The pie chart recalculates role counts immediately.
+
+## Key Files
+
+- `src/app/features/user-dashboard/`
+  - dashboard logic, chart initialization, modal control, filtering, pagination
+- `src/app/features/user-form/`
+  - lazy-loaded modal form component
+- `src/app/services/user.service.ts`
+  - RxJS `BehaviorSubject` state store
+- `src/app/models/user.model.ts`
+  - shared user and role types
+
+## Run Locally
+
+Install dependencies:
 
 ```bash
-ng test
+yarn install
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+Start the development server:
 
 ```bash
-ng e2e
+yarn start
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Open:
 
-## Additional Resources
+```bash
+http://localhost:4200
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Build
+
+Production build:
+
+```bash
+yarn build
+```
+
+Direct Angular CLI build:
+
+```bash
+./node_modules/.bin/ng build
+```
+
+## Verification Notes
+
+- The project builds successfully in production mode.
+- Lazy chunk splitting is present for:
+  - `user-form-component`
+  - Chart.js `auto`
+- The UI includes loading states, transitions, filtering, and pagination.
+
+## Suggested Next Enhancements
+
+- Persist users to local storage or an API
+- Add edit/delete actions
+- Add unit tests for `UserService` and dashboard interactions

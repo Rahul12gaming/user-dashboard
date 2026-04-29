@@ -1,1 +1,87 @@
 /* You can add global styles to this file, and also import other style files */
+:root {
+  --ink: #383838;
+  --ink-soft: #5f6770;
+  --brand: #1c4980;
+  --brand-deep: #14365f;
+  --brand-muted: #49627d;
+  --brand-mid: #5d7699;
+  --brand-soft: #d8e6f5;
+  --brand-mist: #edf4fb;
+  --brand-secondary: #6f86a3;
+  --brand-pale: #b8cbe3;
+  --brand-surface: #e8f0f9;
+  --danger: #b33a3a;
+  --white: #ffffff;
+  --surface: #f5f7fa;
+  --surface-soft: #edf2f7;
+  --surface-warm: #f8f5f1;
+  --line: rgba(28, 73, 128, 0.12);
+  --line-soft: rgba(28, 73, 128, 0.08);
+  --line-faint: rgba(28, 73, 128, 0.06);
+  --panel: rgba(255, 255, 255, 0.88);
+  --panel-strong: var(--white);
+  --panel-border: rgba(255, 255, 255, 0.72);
+  --panel-border-strong: rgba(255, 255, 255, 0.8);
+  --overlay: rgba(20, 31, 46, 0.56);
+  --brand-glow: rgba(28, 73, 128, 0.12);
+  --brand-glow-strong: rgba(28, 73, 128, 0.14);
+  --brand-shadow: rgba(28, 73, 128, 0.25);
+  --hero-brand-wash: rgba(28, 73, 128, 0.22);
+  --hero-brand-tint: rgba(28, 73, 128, 0.08);
+  --hero-accent-tint: rgba(111, 134, 163, 0.06);
+  --page-brand-bloom: rgba(28, 73, 128, 0.26);
+  --page-accent-bloom: rgba(111, 134, 163, 0.12);
+  --page-brand-shadow: rgba(20, 54, 95, 0.12);
+  --brand-fill-strong: rgba(28, 73, 128, 0.16);
+  --brand-fill-soft: rgba(111, 134, 163, 0.18);
+  --accent-fill-soft: rgba(184, 203, 227, 0.14);
+  --stat-brand-top: rgba(28, 73, 128, 0.1);
+  --stat-brand-bottom: rgba(28, 73, 128, 0.03);
+  --shadow: 0 30px 80px rgba(24, 40, 67, 0.12);
+  --modal-shadow: 0 28px 70px rgba(20, 54, 95, 0.16);
+  --button-shadow: 0 18px 30px rgba(28, 73, 128, 0.25);
+  --field-surface: linear-gradient(180deg, var(--white), var(--brand-mist));
+  --secondary-surface: linear-gradient(180deg, var(--white), var(--surface-soft));
+  --page-surface:
+    radial-gradient(circle at top left, var(--page-brand-bloom), transparent 24%),
+    radial-gradient(circle at 85% 18%, var(--page-accent-bloom), transparent 18%),
+    radial-gradient(circle at bottom right, var(--page-brand-shadow), transparent 26%),
+    linear-gradient(155deg, var(--surface) 0%, var(--surface-soft) 48%, var(--surface-warm) 100%);
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: var(--page-surface);
+  color: var(--ink);
+  font-family: 'Avenir Next', 'Segoe UI', sans-serif;
+  margin: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+app-root {
+  display: block;
+  min-height: 100vh;
+  padding: 32px;
+}
+
+@media (max-width: 768px) {
+  app-root {
+    padding: 18px;
+  }
+}

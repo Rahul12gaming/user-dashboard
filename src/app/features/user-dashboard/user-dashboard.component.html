@@ -1,0 +1,132 @@
+<section class="dashboard-shell">
+  <div class="hero-card">
+    <div class="hero-copy">
+      <p class="eyebrow">User Dashboard</p>
+      <h1>Monitor your user base and role balance in real time.</h1>
+      <p class="hero-text">
+        Add users from a lazy-loaded modal, scan the latest table entries, and track how roles shift
+        instantly across the workspace.
+      </p>
+    </div>
+
+    <button type="button" class="primary-button" (click)="openAddUserModal()">
+      {{ isFormLoading ? 'Loading form...' : 'Add User' }}
+    </button>
+  </div>
+
+  <div class="content-grid">
+    <article class="panel table-panel">
+      <div class="panel-header">
+        <div>
+          <p class="panel-kicker">Team Directory</p>
+          <h2>Users</h2>
+        </div>
+
+        <label class="search-field">
+          <span>Filter users</span>
+          <input type="text" [formControl]="filterControl" placeholder="Search name, email, or role" />
+        </label>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (user of paginatedUsers$ | async; track trackByEmail($index, user)) {
+              <tr>
+                <td>{{ user.name }}</td>
+                <td>{{ user.email }}</td>
+                <td>
+                  <span class="role-badge" [attr.data-role]="user.role.toLowerCase()">{{ user.role }}</span>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="3" class="empty-state">No users match the current filter.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      @if (paginationState$ | async; as pagination) {
+        <div class="pagination-row">
+          <p>
+            Showing {{ pagination.startIndex }}-{{ pagination.endIndex }} of {{ pagination.totalItems }}
+            users
+          </p>
+
+          <div class="pagination-actions">
+            <button
+              type="button"
+              class="secondary-button"
+              (click)="previousPage()"
+              [disabled]="pagination.currentPage === 1"
+            >
+              Previous
+            </button>
+            <span>Page {{ pagination.currentPage }} / {{ pagination.totalPages }}</span>
+            <button
+              type="button"
+              class="secondary-button"
+              (click)="nextPage(pagination.totalPages)"
+              [disabled]="pagination.currentPage === pagination.totalPages"
+            >
+              Next
+            </button>
+          </div>
+        </div>
+      }
+    </article>
+
+    <article class="panel chart-panel">
+      <div class="panel-header compact">
+        <div>
+          <p class="panel-kicker">Role Distribution</p>
+          <h2>Team Composition</h2>
+        </div>
+      </div>
+
+      <div class="chart-stage">
+        @if (isChartLoading) {
+          <div class="chart-loading">
+            <span class="spinner"></span>
+            <p>Loading chart...</p>
+          </div>
+        }
+        <canvas #chartCanvas></canvas>
+      </div>
+
+      <div class="stats-grid">
+        @if (roleCounts$ | async; as roleCounts) {
+          @for (role of roles; track role) {
+            <div class="stat-card">
+              <p>{{ role }}</p>
+              <strong>{{ roleCounts[role] }}</strong>
+            </div>
+          }
+        }
+      </div>
+    </article>
+  </div>
+</section>
+
+@if (isModalOpen) {
+  <div class="modal-backdrop" (click)="closeModal()">
+    <div class="modal-panel" (click)="$event.stopPropagation()">
+      @if (isFormLoading) {
+        <div class="modal-loading">
+          <span class="spinner"></span>
+          <p>Preparing form...</p>
+        </div>
+      }
+      <ng-template #modalHost></ng-template>
+    </div>
+  </div>
+}
